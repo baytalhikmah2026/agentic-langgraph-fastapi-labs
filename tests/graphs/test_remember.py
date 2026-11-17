@@ -37,7 +37,7 @@ async def test_a_finished_answer_is_remembered(
         QUESTION, config=config, context=context_with(memory), output_keys=["answer", "trail"]
     )
 
-    assert stations(result["trail"]) == ["intake", "classify", "explain", "remember"]
+    assert stations(result["trail"]) == ["intake", "recall", "classify", "explain", "remember"]
     assert result["trail"][-1]["note"] == "Answer stored in semantic memory"
     [found] = await memory.recall("amina", "C-1042", "What is a bond?")
     assert found.thread_id == "bond-basics"
