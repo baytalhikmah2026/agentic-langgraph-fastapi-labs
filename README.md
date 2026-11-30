@@ -1,6 +1,6 @@
 # 👋 Welcome to the Enterprise Agentic AI: 100 Labs with LangGraph & FastAPI Labs!
 
-This is the companion code for the Udemy course **Enterprise Agentic AI: 100 Labs with LangGraph & FastAPI** by Bayt Al Hikmah. Over 100 hands-on labs you'll build the AI Research Desk of a bank, a team of AI agents with LangGraph behind FastAPI that grows from your laptop to a sealed, air-gapped Kubernetes cluster, one small step at a time. 🛠️
+This is the companion code for the Udemy course **[Enterprise Agentic AI: 100 Labs with LangGraph & FastAPI](https://www.udemy.com/course/enterprise-agentic-ai/)** by Bayt Al Hikmah. Over 100 hands-on labs you'll build the AI Research Desk of a bank, a team of AI agents with LangGraph behind FastAPI that grows from your laptop to a sealed, air-gapped Kubernetes cluster, one small step at a time. 🛠️
 
 Every lab has its own snapshot, so if you ever get stuck or just want to peek ahead, the finished code for that lab is one click away. 🙂
 
@@ -275,6 +275,10 @@ Run this after every change to the graph; a test fails while the page is out of 
     uv run python scripts/export_graph_diagram.py
 
 API documentation: http://127.0.0.1:8000/docs
+
+## 🎓 The full course
+
+The videos and the full step-by-step guide for every lab are in the Udemy course [Enterprise Agentic AI: 100 Labs with LangGraph & FastAPI](https://www.udemy.com/course/enterprise-agentic-ai/) by Bayt Al Hikmah.
 
 ---
 
