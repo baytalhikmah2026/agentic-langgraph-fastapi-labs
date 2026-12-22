@@ -19,6 +19,23 @@ cd agentic-langgraph-fastapi-labs
 git checkout lab-12
 ```
 
+## 📄 Cheat sheets, one per module
+
+One picture you can walk around in 3D, with every command, the key words, common errors and interview questions. Open the interactive page, or print the PDF and pin it above your desk. 📌
+
+| Module | Interactive page | PDF |
+|---|---|---|
+| Module 1: Foundations & Sovereign Environment Setup | [Open](https://baytalhikmah2026.github.io/agentic-langgraph-fastapi-labs/cheatsheets/module-01.html) | [PDF](cheatsheets/Module%201%20Cheat%20Sheet.pdf) |
+| Module 2: Advanced FastAPI & Asynchronous Architecture | [Open](https://baytalhikmah2026.github.io/agentic-langgraph-fastapi-labs/cheatsheets/module-02.html) | [PDF](cheatsheets/Module%202%20Cheat%20Sheet.pdf) |
+| Module 3: LangGraph Core Mechanics | [Open](https://baytalhikmah2026.github.io/agentic-langgraph-fastapi-labs/cheatsheets/module-03.html) | [PDF](cheatsheets/Module%203%20Cheat%20Sheet.pdf) |
+| Module 4: Stateful Memory & Checkpointing | [Open](https://baytalhikmah2026.github.io/agentic-langgraph-fastapi-labs/cheatsheets/module-04.html) | [PDF](cheatsheets/Module%204%20Cheat%20Sheet.pdf) |
+| Module 5: Tool Binding & Execution (The MCP Standard) | [Open](https://baytalhikmah2026.github.io/agentic-langgraph-fastapi-labs/cheatsheets/module-05.html) | [PDF](cheatsheets/Module%205%20Cheat%20Sheet.pdf) |
+| Module 6: Multi-Agent Topologies | [Open](https://baytalhikmah2026.github.io/agentic-langgraph-fastapi-labs/cheatsheets/module-06.html) | [PDF](cheatsheets/Module%206%20Cheat%20Sheet.pdf) |
+| Module 7: Human-in-the-Loop (HITL) & Observability | [Open](https://baytalhikmah2026.github.io/agentic-langgraph-fastapi-labs/cheatsheets/module-07.html) | [PDF](cheatsheets/Module%207%20Cheat%20Sheet.pdf) |
+| Module 8: Security, Cryptography & Compliance | [Open](https://baytalhikmah2026.github.io/agentic-langgraph-fastapi-labs/cheatsheets/module-08.html) | [PDF](cheatsheets/Module%208%20Cheat%20Sheet.pdf) |
+| Module 9: Production Engineering & Kubernetes Orchestration | [Open](https://baytalhikmah2026.github.io/agentic-langgraph-fastapi-labs/cheatsheets/module-09.html) | [PDF](cheatsheets/Module%209%20Cheat%20Sheet.pdf) |
+| Module 10: Sovereign Deployment & Decentralized Research | [Open](https://baytalhikmah2026.github.io/agentic-langgraph-fastapi-labs/cheatsheets/module-10.html) | [PDF](cheatsheets/Module%2010%20Cheat%20Sheet.pdf) |
+
 ## Module 1: Foundations & Sovereign Environment Setup
 
 - [Lab 1: Architecting the Zero-Trust Development Environment](https://github.com/baytalhikmah2026/agentic-langgraph-fastapi-labs/tree/lab-01)
