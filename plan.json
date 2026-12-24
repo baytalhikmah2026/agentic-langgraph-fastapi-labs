@@ -1,0 +1,117 @@
+{
+ "project": "sovereign-brain",
+ "setup": [
+  "curl -LsSf https://astral.sh/uv/install.sh | sh",
+  "cp .env.example .env; sed -i '/SB_LLM_MODEL/d;/SB_JWT_SECRET/d' .env; printf 'SB_LLM_MODEL=qwen3:0.6b\\nSB_JWT_SECRET=%s\\n' \"$(openssl rand -hex 32)\" >> .env",
+  "uv sync",
+  "docker compose up -d --build",
+  "for i in 1 2 3; do docker compose exec -T ollama ollama pull qwen3:0.6b && break; sleep 5; done",
+  "for i in 1 2 3; do docker compose exec -T ollama ollama pull nomic-embed-text:v1.5 && break; sleep 5; done"
+ ],
+ "setup_windows": [],
+ "env": {},
+ "overlay": [],
+ "labs": [
+  {
+   "n": 21,
+   "blocks": [
+    {
+     "id": "21.1",
+     "code": "uv run pytest",
+     "timeout": 300
+    },
+    {
+     "id": "21.2",
+     "code": "docker compose up -d --build",
+     "timeout": 300
+    },
+    {
+     "id": "21.3",
+     "code": "TOKEN=$(echo rehearsal-night-2026 | uv run python scripts/get_token.py amina)\ncurl -s http://127.0.0.1:8000/v1/graphs/research/state -H \"Authorization: Bearer $TOKEN\"",
+     "timeout": 300
+    },
+    {
+     "id": "21.4",
+     "code": "curl -s -X POST http://127.0.0.1:8000/v1/research -H \"Content-Type: application/json\" -H \"Authorization: Bearer $TOKEN\" -d \"@requests/research_fuel.json\"",
+     "timeout": 300
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "blocks": [
+    {
+     "id": "22.1",
+     "code": "docker compose up -d",
+     "timeout": 300
+    },
+    {
+     "id": "22.2",
+     "code": "uv run python scripts/seed_db.py",
+     "timeout": 300
+    },
+    {
+     "id": "22.3",
+     "code": "uv run pytest",
+     "timeout": 300
+    },
+    {
+     "id": "22.4",
+     "code": "docker compose up -d --build",
+     "timeout": 300
+    },
+    {
+     "id": "22.5",
+     "code": "TOKEN=$(echo rehearsal-night-2026 | uv run python scripts/get_token.py amina)\ncurl -N -X POST http://127.0.0.1:8000/v1/research/stream -H \"Content-Type: application/json\" -H \"Authorization: Bearer $TOKEN\" -d \"@requests/research_ok.json\"",
+     "timeout": 300
+    }
+   ]
+  }
+ ],
+ "windows": [],
+ "parts": [
+  {
+   "name": "21-22",
+   "first": 21,
+   "last": 22,
+   "setup": [],
+   "before": [
+    {
+     "n": 16,
+     "blocks": [
+      {
+       "id": "16.1",
+       "code": "uv add \"pyjwt==2.15.1\" \"pwdlib[argon2]==0.3.1\"",
+       "timeout": 300
+      },
+      {
+       "id": "16.2",
+       "code": "uv run python -c \"import secrets; print(secrets.token_urlsafe(32))\"",
+       "timeout": 300
+      },
+      {
+       "id": "16.3",
+       "code": "uv run pytest",
+       "timeout": 300
+      },
+      {
+       "id": "16.4",
+       "code": "docker compose up -d --build\necho rehearsal-night-2026 | uv run python scripts/create_user.py amina --full-name \"Amina Rahman\"",
+       "timeout": 300
+      },
+      {
+       "id": "16.5",
+       "code": "TOKEN=$(echo rehearsal-night-2026 | uv run python scripts/get_token.py amina)\ncurl -s http://127.0.0.1:8000/v1/auth/me -H \"Authorization: Bearer $TOKEN\"\ncurl -s -X POST http://127.0.0.1:8000/v1/research -H \"Content-Type: application/json\" -H \"Authorization: Bearer $TOKEN\" -d \"@requests/research_ok.json\"",
+       "timeout": 300
+      },
+      {
+       "id": "16.6",
+       "code": "echo rehearsal-night-2026 | uv run python scripts/smoke_test.py amina\ndocker compose down",
+       "timeout": 300
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
